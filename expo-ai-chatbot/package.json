@@ -61,7 +61,7 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "eventsource-parser": "^3.0.0",
-    "expo": "53.0.19",
+    "expo": "53.0.20",
     "expo-blur": "~14.1.5",
     "expo-build-properties": "~0.14.8",
     "expo-constants": "~17.1.7",

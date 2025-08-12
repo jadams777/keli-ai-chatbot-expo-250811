@@ -41,36 +41,32 @@ export const ChatInterface = forwardRef<ScrollView, ChatInterfaceProps>(
           {messages.length > 0
             ? messages.map((m, index) => (
                 <React.Fragment key={m.id}>
-                  {m.toolInvocations?.map((t) => {
-                    if (t.toolName === "getWeather") {
-                      if (t.state !== "result") {
-                        return (
-                          <View
-                            key={t.toolCallId}
-                            className={cn(
-                              "mt-4 max-w-[85%] rounded-2xl bg-muted/50 p-4",
-                            )}
-                          >
-                            <ActivityIndicator size="small" color="black" />
-                            <Text>Getting weather data...</Text>
-                          </View>
-                        );
-                      }
-                      if (t.state === "result") {
-                        return (
-                          <WeatherCard
-                            key={t.toolCallId}
-                            city={t.result.city || "Unknown"}
-                            temperature={t.result.current.temperature_2m}
-                            weatherCode={t.result.current.weathercode}
-                            humidity={t.result.current.relative_humidity_2m}
-                            wind={t.result.current.wind_speed_10m}
-                          />
-                        );
-                      }
-                    }
-                    return null;
-                  })}
+                  {m.toolInvocations?.map((t) => (
+                    <React.Fragment key={t.toolCallId}>
+                      {t.toolName === "getWeather" && (
+                        <>
+                          {t.state !== "result" ? (
+                            <View
+                              className={cn(
+                                "mt-4 max-w-[85%] rounded-2xl bg-muted/50 p-4",
+                              )}
+                            >
+                              <ActivityIndicator size="small" color="black" />
+                              <Text>Getting weather data...</Text>
+                            </View>
+                          ) : (
+                            <WeatherCard
+                              city={t.result.city || "Unknown"}
+                              temperature={t.result.current.temperature_2m}
+                              weatherCode={t.result.current.weathercode}
+                              humidity={t.result.current.relative_humidity_2m}
+                              wind={t.result.current.wind_speed_10m}
+                            />
+                          )}
+                        </>
+                      )}
+                    </React.Fragment>
+                  ))}
 
                   <View
                     className={`flex-row px-4 ${m.role === "user" ? "ml-auto max-w-[85%]" : "max-w-[95%] pl-0"} rounded-3xl ${m.role === "user" ? "bg-muted/50" : ""} `}

@@ -258,9 +258,11 @@ export async function POST(request: Request) {
       return new Response(stream);
     }
   } catch (error) {
+    console.error('❌ Unexpected error in POST /api/chat:', error);
     if (error instanceof ChatSDKError) {
       return error.toResponse();
     }
+    return new ChatSDKError('internal_server_error:chat', 'An unexpected error occurred').toResponse();
   }
 }
 
